@@ -3,7 +3,7 @@ import { manifesto } from "@/content/manifesto";
 export default function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-24 pb-24 md:px-10 md:pt-32 md:pb-32">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-24 pb-10 md:px-10 md:pt-32 md:pb-12">
         <h1 className="max-w-4xl text-5xl font-medium leading-[1.05] tracking-tight text-text md:text-7xl">
           {manifesto.headline}
         </h1>

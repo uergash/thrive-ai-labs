@@ -47,14 +47,26 @@ export const experiments: Experiment[] = [
   {
     slug: "search-kickoff-agent",
     id: "EXP-003",
-    title: "Search Kickoff & Sourcing Agent",
+    title: "Kick-off Agent",
     oneLiner:
-      "Turn raw kick-off call notes into a job description, assessment template, pitch sheet, and outreach copy. Let the sourcing agent find relevant candidates automatically.",
+      "Turn raw kick-off call notes into a job description, assessment template, pitch sheet, outreach copy, and a target company list.",
     status: "in-development",
     owner: "Thrive Product Team",
     updated: "2026-05-19",
-    tags: ["AI Agent", "Sourcing", "Workflow"],
+    tags: ["AI Agent", "Kick-off", "Workflow"],
     accent: "violet",
+  },
+  {
+    slug: "sourcing-agent",
+    id: "EXP-004",
+    title: "Sourcing Agent",
+    oneLiner:
+      "Auto-source ranked candidates from the Thrive database based on the kick-off output and past relevant searches.",
+    status: "in-development",
+    owner: "Thrive Product Team",
+    updated: "2026-05-19",
+    tags: ["AI Agent", "Sourcing", "Candidates"],
+    accent: "cobalt",
   },
 ];
 

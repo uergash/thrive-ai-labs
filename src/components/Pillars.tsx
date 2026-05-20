@@ -2,7 +2,7 @@ import { pillars } from "@/content/manifesto";
 
 export default function Pillars() {
   return (
-    <section className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 md:px-10 md:py-24">
+    <section className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-12 pb-20 md:px-10 md:pt-16 md:pb-24">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {pillars.map((pillar) => (
           <div
