@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Thrive AI Labs
 
-## Getting Started
+Public-facing showcase for AI experiments coming out of Thrive TRM. Modeled after Google Labs.
 
-First, run the development server:
+## Stack
+
+- **Next.js 15** (App Router, TypeScript)
+- **Tailwind CSS v4**
+- **MDX** for experiment content
+- **Roboto** + **JetBrains Mono** (Google Fonts via `next/font`)
+- **Framer Motion** + **Lucide Icons**
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+App runs on http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Manifesto + pillars
+[src/content/manifesto.ts](src/content/manifesto.ts) — headline, intro copy, the three "why we built this" pillars.
 
-## Learn More
+### Experiments
+Two steps per experiment:
 
-To learn more about Next.js, take a look at the following resources:
+1. **Add an entry to [src/lib/experiments.ts](src/lib/experiments.ts)** with the frontmatter-like metadata (id, status, tags, accent color).
+2. **Create a matching MDX file** at [src/content/experiments/{slug}.mdx](src/content/experiments/) with the long-form description.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+That's it — no build step, no CMS. The slug must match between the registry and the filename.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Statuses
+- `exploring` — early concept, no UI yet
+- `in-beta` — running with design partners
+- `coming-soon` — announced, not yet started
 
-## Deploy on Vercel
+### Accent colors
+`cobalt` · `violet` · `cyan` — drives the card hover glow.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Reactions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Emoji reactions on each experiment are **stored in `localStorage`** for the MVP. Per-device only.
+
+To upgrade to shared persistence (recommended before public launch), swap the implementations in [src/lib/reactions.ts](src/lib/reactions.ts). The component contract (`{ counts, mine }`) stays the same. Suggested backend: **Upstash Redis** behind a Next.js route handler.
+
+## Deployment (for DevOps)
+
+This is a standard Next.js app. Two recommended paths:
+
+1. **Vercel** (fastest) — connect the repo, set the production domain to `labs.thrivetrm.com`.
+2. **Self-hosted via existing Thrive infra** — `npm run build` produces a standalone Node.js server. Run `npm start` on port 3000 behind whatever proxy/CDN is already in place. No env vars required for MVP.
+
+## Brand notes
+
+- Color palette and typography pulled from the Thrive 2024 Brand Guidelines.
+- Labs distinctness: darker background (`#1A1A33`), animated cube pattern, JetBrains Mono accents, "LABS" lockup beside the Thrive wordmark.
+- The logo at [src/components/ThriveLogo.tsx](src/components/ThriveLogo.tsx) is a stylized recreation — swap with the official SVG when you have it.

@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Thrive brand palette */
+  --brand-deep: #1a1a33;          /* Labs-only darker shade */
+  --brand-purple: #2b2b4d;        /* Dark purple — backgrounds */
+  --brand-cobalt: #4740ed;        /* Cobalt blue — primary accent */
+  --brand-violet: #b388f9;        /* Bright purple — highlights */
+  --brand-cyan: #00c9ff;          /* Bright cyan — graphic accents */
+  --brand-lavender: #f8f6ff;      /* Light grey/lavender */
+
+  --text-primary: #ffffff;
+  --text-muted: rgba(248, 246, 255, 0.65);
+  --text-faint: rgba(248, 246, 255, 0.4);
+
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-deep: var(--brand-deep);
+  --color-brand: var(--brand-purple);
+  --color-cobalt: var(--brand-cobalt);
+  --color-violet: var(--brand-violet);
+  --color-cyan: var(--brand-cyan);
+  --color-lavender: var(--brand-lavender);
+
+  --color-text: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --font-sans: var(--font-roboto);
+  --font-mono: var(--font-mono-accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  /* Violet (left) to deep navy (right). Endpoints sit in the dark
+     brand-value range so the wash stays moody, but the hue shifts
+     visibly from purple → blue across the page. */
+  background: linear-gradient(
+    to right,
+    #3a2a5a,
+    #0e1830
+  );
+  background-attachment: fixed;
+  color: var(--text-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-roboto), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+
+/* Mono accent utility */
+.mono {
+  font-family: var(--font-mono-accent), ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.04em;
+}
+
+/* Kicker / eyebrow per brand: uppercase Roboto Bold w/ tracking */
+.kicker {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+
+/* Pulse dot for in-beta status */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* Slow drift on cube pattern */
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-10px, -6px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.drift {
+  animation: drift 16s ease-in-out infinite;
+}
+
+/* Rolling-wave float for full-page hex background. Each cube gets a
+   negative animation-delay derived from its x-position, so the sine wave
+   appears to travel across the grid. */
+@keyframes hex-wave {
+  0%   { transform: translateY(0); }
+  25%  { transform: translateY(-18px); }
+  50%  { transform: translateY(0); }
+  75%  { transform: translateY(18px); }
+  100% { transform: translateY(0); }
+}
+.hex-wave {
+  animation: hex-wave 6s ease-in-out infinite;
+  transform-box: fill-box;
+  will-change: transform;
+}
+.hex-bg { opacity: 0.15; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hex-wave { animation: none; }
+}
+
+/* MDX prose styles */
+.prose-labs {
+  color: var(--text-primary);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.prose-labs h2 {
+  font-size: 28px;
+  font-weight: 500;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+.prose-labs h3 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--brand-violet);
+}
+.prose-labs p {
+  margin-bottom: 1.25rem;
+  color: var(--text-muted);
+}
+.prose-labs strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.prose-labs ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+}
+.prose-labs ul li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+.prose-labs ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--brand-cyan);
+  transform: rotate(45deg);
+}
+.prose-labs a {
+  color: var(--brand-cyan);
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 201, 255, 0.4);
+  text-underline-offset: 3px;
+}
+.prose-labs code {
+  font-family: var(--font-mono-accent), ui-monospace, monospace;
+  font-size: 0.9em;
+  background: var(--surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Selection */
+::selection {
+  background: var(--brand-cobalt);
+  color: var(--text-primary);
 }
